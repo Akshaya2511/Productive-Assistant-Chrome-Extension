@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Productive Assistant Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="chart.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>📊 Productivity Dashboard</h1>
+    <p>Your daily focus insights</p>
+  </header>
+
+  <main>
+    <!-- Focus Score -->
+    <section class="card focus">
+      <h2>🎯 Focus Score</h2>
+      <div id="focusScore" class="score">--</div>
+      <p id="focusMessage"></p>
+    </section>
+
+    <!-- Daily Stats -->
+    <section class="card stats">
+      <h2>📈 Today’s Activity</h2>
+      <ul>
+        <li>📚 Educational Visits: <span id="eduCount">0</span></li>
+        <li>🚫 Distractions: <span id="distCount">0</span></li>
+        <li>📱 Shorts Attempts: <span id="shortsCount">0</span></li>
+      </ul>
+    </section>
+
+    <section class="card chart">
+      <h2>📊 Activity Breakdown</h2>
+      <div class="chart-container">
+        <canvas id="activityChart"></canvas>
+      </div>
+
+    </section>
+
+
+    <!-- Recommendations -->
+    <section class="card recommendations">
+      <h2>📘 Study Preparation Suggestions</h2>
+      <div id="recommendationsList" class="recommendations-grid"></div>
+    </section>
+
+<!-- Focus Score Calculation -->
+<section class="card score-info">
+  <h2>🧮 Focus Score Calculation</h2>
+
+  <ul class="score-rules">
+    <li>✅ Start with <strong>100</strong> points</li>
+    <li>➖ <strong>5 points</strong> for each distraction</li>
+    <li>➖ <strong>10 points</strong> for each Shorts attempt</li>
+    <li>➕ <strong>3 points</strong> for each educational visit</li>
+    <li>📏 Final score is capped between <strong>0 and 100</strong></li>
+  </ul>
+
+  <p class="score-note">
+    This score helps you understand your daily focus balance.
+  </p>
+</section>
+
+<!-- Motivation Card -->
+<section class="card motivation">
+  <h2>🌱 Motivation & Mindset</h2>
+
+  <div class="motivation-item">
+    🎯 <strong>Progress beats perfection</strong><br />
+    Small focused sessions every day matter more than long distracted hours.
+  </div>
+
+  <div class="motivation-item">
+    🧠 <strong>Distractions are data</strong><br />
+    They show where habits need adjustment — not failure.
+  </div>
+
+  <div class="motivation-item">
+    🚀 <strong>One good decision</strong><br />
+    Closing a distraction once is already a win.
+  </div>
+
+  <div class="motivation-footer">
+    Keep showing up. Your future self is watching 👀
+  </div>
+</section>
+
+
+  </main>
+
+  <footer>
+    <p>Productive Assistant • Built for Students</p>
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

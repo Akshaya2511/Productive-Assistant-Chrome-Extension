@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stay Productive</title>
+
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --secondary: #4caf50;
+      --bg-gradient: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      --text-dark: #1b1b1b;
+      --text-muted: #555;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: var(--bg-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+    }
+
+    .card {
+      background: white;
+      max-width: 700px;
+      width: 90%;
+      padding: 50px 40px;
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 14px;
+      color: var(--primary);
+    }
+
+    #quote {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      color: var(--text-muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    #redirectBtn {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 6px 18px rgba(46, 125, 50, 0.35);
+    }
+
+    #redirectBtn:hover {
+      background: #256628;
+      transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .secondary-btn:hover {
+      background: rgba(46, 125, 50, 0.08);
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-size: 13px;
+      color: #888;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="icon">🎯</div>
+
+    <h1>Pause. Refocus.</h1>
+
+    <div id="quote">
+      The secret of getting ahead is getting started.
+    </div>
+
+    <div class="actions">
+      <button id="redirectBtn">Continue Studying</button>
+    </div>
+
+    <div class="footer">
+      Productive Assistant • Built for Students
+    </div>
+  </div>
+
+  <script src="motivation.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+/* ===============================
+   GLOBAL RESET & BASE
+================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background: #f4f7fb;
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===============================
+   HEADER
+================================ */
+header {
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+  color: white;
+  padding: 28px 40px;
+  border-radius: 0 0 18px 18px;
+}
+
+header h1 {
+  font-size: 35px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+header p {
+  opacity: 0.9;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ===============================
+   MAIN GRID LAYOUT
+================================ */
+main {
+  padding: 32px;
+  display: grid;
+  grid-template-columns:1.3fr, 0.9fr;
+  grid-template-areas:
+    "focus stats"
+    "chart reco"
+    "score motivation";
+  grid-auto-rows: minmax(220px, auto);
+  gap: 45px;
+}
+
+.card.score-info {
+  grid-area: score;
+}
+
+.card.motivation {
+  grid-area: motivation;
+}
+
+
+.card.focus,
+.card.chart {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card.focus {
+  align-items: center;
+  text-align: center;
+}
+
+.card.chart .chart-container {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+
+.card.stats {
+  grid-area: stats;
+}
+
+
+.card.recommendations {
+  grid-area: reco;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ===============================
+   CARD BASE STYLE
+================================ */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12);
+}
+
+.card h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===============================
+   FOCUS SCORE CARD
+================================ */
+.card.focus {
+  text-align: center;
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+}
+
+.score {
+  font-size: 64px;
+  font-weight: 600;
+  color: #2e7d32;
+  margin: 12px 0;
+}
+
+#focusMessage {
+  font-size: 14px;
+  color: #555;
+}
+
+/* ===============================
+   STATS CARD
+================================ */
+.card.stats ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card.stats li {
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #ddd;
+}
+
+.card.stats span {
+  font-weight: 600;
+}
+
+/* ===============================
+   CHART CARD
+================================ */
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 260px;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer {
+  margin-top: auto;
+  padding: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+}
+
+/* ===============================
+   RESPONSIVE (TABLET & MOBILE)
+================================ */
+@media (max-width: 1100px) {
+  main {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card.recommendations {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  header {
+    padding: 22px;
+  }
+
+  .score {
+    font-size: 52px;
+  }
+}
+
+/* ===============================
+   TOPIC-BASED RECOMMENDATIONS
+================================ */
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.recommendation-box {
+  background: #d8e8f3;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.recommendation-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+.recommendation-box h3 {
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #2e7d32;
+  letter-spacing: 0.5px;
+}
+
+.recommendation-box ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.recommendation-box li {
+  margin-bottom: 8px;
+}
+
+.recommendation-box a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #1565c0;
+}
+
+.recommendation-box a:hover {
+  text-decoration: underline;
+}
+
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "focus"
+      "stats"
+      "chart"
+      "reco"
+      "score"
+      "motivation";
+  }
+}
+
+/* ===============================
+   SCORE CALCULATION INFO
+================================ */
+.card.score-info {
+  background: #fdfefe;
+}
+
+.score-rules {
+  list-style: none;
+  margin-top: 12px;
+  padding-left: 0;
+}
+
+.score-rules li {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.score-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #666;
+}
+
+/* ===============================
+   MOTIVATION CARD
+================================ */
+.card.motivation {
+  background: linear-gradient(135deg, #fffde7, #f1f8e9);
+}
+
+.motivation-item {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.motivation-item strong {
+  color: #2e7d32;
+}
+
+.motivation-footer {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #555;
+  font-style: italic;
+}

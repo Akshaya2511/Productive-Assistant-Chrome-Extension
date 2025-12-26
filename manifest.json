@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Productive Assistant",
+  "version": "1.0",
+  "description": "Helps students stay focused and reflect on daily productivity.",
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "history",
+    "webNavigation"
+  ],
+
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://www.google.com/search*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.google.com/search*"],
+      "js": ["content_script_google.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["motivation.html", "dashboard.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
